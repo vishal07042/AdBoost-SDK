@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amber Industrial - Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFC107", // Marigold
+                        "secondary": "#E65100", // Burnt Orange
+                        "ink": "#111111", // Black
+                        "surface": "#F8F9FA", // Off-White
+                        "background-light": "#FFFFFF",
+                        "code-bg": "#F5F5F5",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    boxShadow: {
+                        "hard": "4px 4px 0px 0px #111111",
+                        "hard-sm": "2px 2px 0px 0px #111111",
+                        "hard-hover": "6px 6px 0px 0px #111111",
+                        "hard-active": "0px 0px 0px 0px #111111",
+                    },
+                    borderWidth: {
+                        "3": "3px",
+                    },
+                    backgroundImage: {
+                        "hazard": "repeating-linear-gradient(45deg, #FFC107, #FFC107 10px, #111111 10px, #111111 20px)",
+                        "hazard-sm": "repeating-linear-gradient(45deg, #FFC107, #FFC107 5px, #111111 5px, #111111 10px)",
+                        "grid-pattern": "linear-gradient(to right, #f0f0f0 1px, transparent 1px), linear-gradient(to bottom, #f0f0f0 1px, transparent 1px)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for components that are hard to do with utility classes alone */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #111111;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .hazard-bar {
+            background: repeating-linear-gradient(
+                45deg,
+                #FFC107,
+                #FFC107 10px,
+                #111111 10px,
+                #111111 20px
+            );
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F5;
+            border-left: 2px solid #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111;
+            border: 2px solid #F5F5F5;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E65100;
+        }
+
+        /* Range Input Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            background: #FFC107;
+            border: 2px solid #111;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 2px 2px 0px 0px #111;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #111;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-surface min-h-screen flex flex-col overflow-x-hidden">
+<!-- Header -->
+<header class="bg-white border-b-2 border-ink sticky top-0 z-40">
+<div class="max-w-[1400px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 bg-ink text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">construction</span>
+</div>
+<h1 class="text-xl font-bold font-mono tracking-tighter">AMBER_INDUSTRIAL_SDK</h1>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="font-mono text-sm font-bold hover:text-secondary hover:underline decoration-2 underline-offset-4" href="#">DASHBOARD</a>
+<a class="font-mono text-sm font-bold hover:text-secondary hover:underline decoration-2 underline-offset-4" href="#">ANALYTICS</a>
+<a class="font-mono text-sm font-bold text-secondary decoration-2 underline underline-offset-4" href="#">SETTINGS</a>
+<a class="font-mono text-sm font-bold hover:text-secondary hover:underline decoration-2 underline-offset-4" href="#">DOCS</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="font-mono text-xs font-bold">SYSTEM_ONLINE</span>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow p-4 md:p-8 flex justify-center bg-grid-pattern bg-[length:20px_20px]">
+<!-- Settings Container -->
+<div class="w-full max-w-[800px] bg-white border-2 border-ink shadow-hard mb-20 relative">
+<!-- Top Decoration Bar -->
+<div class="h-3 w-full hazard-bar border-b-2 border-ink"></div>
+<div class="p-6 md:p-10 flex flex-col gap-10">
+<!-- Page Title -->
+<div class="flex flex-col gap-2 border-b-2 border-ink pb-6">
+<div class="flex justify-between items-start flex-wrap gap-4">
+<div>
+<h2 class="text-4xl md:text-5xl font-black font-mono leading-tight tracking-tight uppercase">Configuration</h2>
+<p class="font-mono text-secondary text-sm mt-1">SYSTEM_ID: X92-00 // ADJUST PROXY PARAMETERS</p>
+</div>
+<div class="border-2 border-ink bg-surface px-3 py-1 shadow-hard-sm">
+<span class="font-mono text-xs font-bold">V.2.4.1 STABLE</span>
+</div>
+</div>
+</div>
+<!-- Section 01: Global Controls -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-ink text-white px-2 py-0.5 font-mono text-xs font-bold">01</div>
+<h3 class="text-xl font-bold font-mono uppercase">Master Controls</h3>
+<div class="h-0.5 flex-grow bg-ink bg-opacity-20"></div>
+</div>
+<div class="space-y-6">
+<!-- Toggle Item -->
+<div class="flex items-center justify-between p-4 border-2 border-ink bg-surface hover:bg-white transition-colors">
+<div class="flex flex-col gap-1 max-w-[70%]">
+<span class="font-mono font-bold text-lg">MASTER_INTERCEPT</span>
+<span class="text-sm text-gray-600">Global kill-switch for the proxy tunnel. Disabling this will route all traffic directly to client.</span>
+</div>
+<!-- Heavy Switch ON -->
+<label class="relative inline-flex items-center cursor-pointer group">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-[60px] h-[32px] bg-white peer-focus:outline-none border-2 border-ink peer-checked:bg-primary transition-all duration-0 ease-linear">
+<div class="absolute top-[4px] left-[4px] bg-ink border border-ink h-[20px] w-[20px] transition-all duration-150 peer-checked:translate-x-[28px] group-hover:translate-x-[2px] peer-checked:group-hover:translate-x-[26px]"></div>
+</div>
+</label>
+</div>
+<!-- Toggle Item -->
+<div class="flex items-center justify-between p-4 border-2 border-ink bg-surface hover:bg-white transition-colors">
+<div class="flex flex-col gap-1 max-w-[70%]">
+<span class="font-mono font-bold text-lg">FALLBACK_MODE</span>
+<span class="text-sm text-gray-600">Serve non-obfuscated inventory if proxy latency exceeds 500ms.</span>
+</div>
+<!-- Heavy Switch OFF -->
+<label class="relative inline-flex items-center cursor-pointer group">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-[60px] h-[32px] bg-white peer-focus:outline-none border-2 border-ink peer-checked:bg-primary transition-all duration-0 ease-linear">
+<div class="absolute top-[4px] left-[4px] bg-ink border border-ink h-[20px] w-[20px] transition-all duration-150 peer-checked:translate-x-[28px] group-hover:translate-x-[2px] peer-checked:group-hover:translate-x-[26px]"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- Section 02: Whitelist -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-ink text-white px-2 py-0.5 font-mono text-xs font-bold">02</div>
+<h3 class="text-xl font-bold font-mono uppercase">Domain Whitelist</h3>
+<div class="h-0.5 flex-grow bg-ink bg-opacity-20"></div>
+</div>
+<div class="flex flex-col gap-4">
+<p class="text-sm mb-2">Authorize domains for API access. Wildcards (*) are supported for subdomains.</p>
+<!-- Whitelist List -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between bg-surface border-2 border-ink p-3 shadow-hard-sm">
+<span class="font-mono font-medium">app.dashboard-analytics.io</span>
+<button class="text-ink hover:text-secondary hover:bg-ink/5 p-1 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<div class="flex items-center justify-between bg-surface border-2 border-ink p-3 shadow-hard-sm">
+<span class="font-mono font-medium">*.client-portal.net</span>
+<button class="text-ink hover:text-secondary hover:bg-ink/5 p-1 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Add Domain Input Group -->
+<div class="mt-2 group flex shadow-hard transition-shadow focus-within:shadow-hard-hover">
+<input class="flex-grow border-2 border-ink border-r-0 bg-white px-4 py-3 font-mono text-sm focus:outline-none focus:bg-primary/10 placeholder-gray-400" placeholder="https://..." type="text"/>
+<button class="bg-ink text-white px-6 font-mono font-bold text-sm border-2 border-ink hover:bg-secondary transition-colors flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">add</span> ADD_DOMAIN
+                            </button>
+</div>
+</div>
+</section>
+<!-- Section 03: Performance -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-ink text-white px-2 py-0.5 font-mono text-xs font-bold">03</div>
+<h3 class="text-xl font-bold font-mono uppercase">TUNING</h3>
+<div class="h-0.5 flex-grow bg-ink bg-opacity-20"></div>
+</div>
+<div class="grid md:grid-cols-2 gap-8">
+<!-- Slider Control -->
+<div class="col-span-2 md:col-span-1 border-2 border-ink p-5 bg-surface relative">
+<div class="absolute -top-3 left-4 bg-white px-2 border-2 border-ink text-xs font-mono font-bold">TIMEOUT_THRESHOLD</div>
+<div class="flex justify-between font-mono text-xs mb-4 mt-2">
+<span>100ms</span>
+<span class="font-bold text-secondary">450ms</span>
+<span>2000ms</span>
+</div>
+<input class="w-full" max="2000" min="100" type="range" value="450"/>
+</div>
+<!-- Select Control -->
+<div class="col-span-2 md:col-span-1 border-2 border-ink p-5 bg-surface relative">
+<div class="absolute -top-3 left-4 bg-white px-2 border-2 border-ink text-xs font-mono font-bold">CACHE_STRATEGY</div>
+<div class="mt-2">
+<div class="relative">
+<select class="block w-full border-2 border-ink bg-white py-2 pl-3 pr-10 font-mono text-sm focus:outline-none focus:ring-0 appearance-none rounded-none cursor-pointer hover:bg-primary/5">
+<option>AGGRESSIVE</option>
+<option>BALANCED</option>
+<option>CONSERVATIVE</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-ink border-l-2 border-ink bg-gray-100">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Alert Section -->
+<div class="border-2 border-secondary bg-secondary/5 p-4 flex gap-4 items-start">
+<span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">warning</span>
+<div>
+<h4 class="font-mono font-bold text-secondary uppercase mb-1">Zone Configuration Warning</h4>
+<p class="text-sm text-ink leading-relaxed">Changes to the whitelist may take up to 5 minutes to propagate across the edge network. Please do not refresh continuously.</p>
+</div>
+</div>
+</div>
+<!-- Sticky Footer -->
+<div class="sticky bottom-0 left-0 w-full bg-white border-t-2 border-ink p-4 md:px-10 flex justify-between items-center z-10 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+<div class="hidden md:flex flex-col">
+<span class="font-mono text-xs text-gray-500">LAST_EDIT: 24s AGO</span>
+<span class="font-mono text-xs font-bold text-ink">USER: ADMIN_01</span>
+</div>
+<button class="w-full md:w-auto bg-primary text-ink border-2 border-ink px-8 py-3 font-mono font-bold text-lg shadow-hard hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-hard-active transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">save</span>
+                    SAVE_CONFIG
+                </button>
+</div>
+</div>
+</main>
+</body></html>

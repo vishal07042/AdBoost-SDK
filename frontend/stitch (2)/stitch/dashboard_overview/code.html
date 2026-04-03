@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amber Industrial SDK - Dashboard Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f9bd0b",
+                        "secondary": "#E65100",
+                        "background-light": "#ffffff",
+                        "background-dark": "#231e0f",
+                        "surface": "#F8F9FA",
+                        "ink": "#111111",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: { "DEFAULT": "0px", "sm": "0px", "lg": "0px", "xl": "0px", "full": "9999px" },
+                    boxShadow: {
+                        "hard": "4px 4px 0px 0px #111111",
+                        "hard-sm": "2px 2px 0px 0px #111111",
+                    },
+                    borderWidth: {
+                        "3": "3px",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for raw industrial feel */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+            background: #f1f1f1;
+            border-left: 2px solid #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111;
+            border: 2px solid #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f9bd0b;
+        }
+        
+        /* Hazard stripe pattern */
+        .bg-hazard {
+            background: repeating-linear-gradient(
+                45deg,
+                #f9bd0b,
+                #f9bd0b 10px,
+                #ffd54f 10px,
+                #ffd54f 20px
+            );
+        }
+        
+        /* Blink animation */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .animate-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Pulse opacity */
+        @keyframes pulse-opacity {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-opacity 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-background-light text-ink font-sans min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- Mobile Header -->
+<div class="md:hidden flex items-center justify-between p-4 border-b-2 border-ink bg-white sticky top-0 z-50">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary border-2 border-ink flex items-center justify-center">
+<span class="font-mono font-bold text-lg">A</span>
+</div>
+<span class="font-mono font-bold text-lg tracking-tighter">AMBER SDK</span>
+</div>
+<button class="p-2 border-2 border-ink shadow-hard-sm active:translate-y-1 active:shadow-none transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<!-- Sidebar -->
+<aside class="hidden md:flex w-[240px] flex-col border-r-2 border-ink bg-[#fcfbf8] fixed h-full z-40">
+<div class="p-6 border-b-2 border-ink bg-white">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary border-2 border-ink shadow-hard-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-ink">construction</span>
+</div>
+<div class="flex flex-col">
+<h1 class="font-mono font-bold text-lg leading-none tracking-tight">AMBER</h1>
+<span class="font-mono text-xs text-ink/70 mt-1">v2.4.0-STABLE</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-6 flex flex-col gap-1 px-4">
+<a class="group flex items-center justify-between px-4 py-3 bg-primary border-2 border-ink shadow-hard-sm" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-ink text-[20px]">dashboard</span>
+<span class="font-mono text-sm font-bold">DASHBOARD</span>
+</div>
+<span class="material-symbols-outlined text-ink text-[16px]">arrow_forward_ios</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 border-2 border-transparent hover:bg-surface hover:border-ink hover:shadow-hard-sm transition-all" href="#">
+<span class="material-symbols-outlined text-ink text-[20px]">analytics</span>
+<span class="font-mono text-sm font-bold text-ink/70 group-hover:text-ink">ANALYTICS</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 border-2 border-transparent hover:bg-surface hover:border-ink hover:shadow-hard-sm transition-all" href="#">
+<span class="material-symbols-outlined text-ink text-[20px]">integration_instructions</span>
+<span class="font-mono text-sm font-bold text-ink/70 group-hover:text-ink">INTEGRATION</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 border-2 border-transparent hover:bg-surface hover:border-ink hover:shadow-hard-sm transition-all" href="#">
+<span class="material-symbols-outlined text-ink text-[20px]">settings</span>
+<span class="font-mono text-sm font-bold text-ink/70 group-hover:text-ink">SETTINGS</span>
+</a>
+<div class="my-4 h-0.5 bg-ink/10 w-full"></div>
+<a class="group flex items-center gap-3 px-4 py-3 border-2 border-transparent hover:bg-surface hover:border-ink hover:shadow-hard-sm transition-all" href="#">
+<span class="material-symbols-outlined text-ink text-[20px]">description</span>
+<span class="font-mono text-sm font-bold text-ink/70 group-hover:text-ink">DOCS</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 border-2 border-transparent hover:bg-surface hover:border-ink hover:shadow-hard-sm transition-all" href="#">
+<span class="material-symbols-outlined text-ink text-[20px]">bug_report</span>
+<span class="font-mono text-sm font-bold text-ink/70 group-hover:text-ink">SUPPORT</span>
+</a>
+</nav>
+<div class="p-4 border-t-2 border-ink bg-surface">
+<button class="w-full flex items-center justify-center gap-2 h-10 bg-white border-2 border-ink shadow-hard-sm hover:translate-y-0.5 hover:shadow-none transition-all active:bg-gray-100">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span class="font-mono text-sm font-bold">TERMINATE_SESSION</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-[240px] flex flex-col min-h-screen bg-[#f8f8f5]">
+<!-- Top Bar -->
+<header class="h-16 border-b-2 border-ink bg-white flex items-center justify-between px-6 sticky top-0 z-30">
+<div class="flex items-center gap-2 font-mono text-sm">
+<span class="text-ink/50">DASHBOARD</span>
+<span class="text-ink">/</span>
+<span class="font-bold">OVERVIEW</span>
+</div>
+<div class="flex items-center gap-6">
+<!-- Status Beacon -->
+<div class="flex items-center gap-3 px-3 py-1.5 border-2 border-ink bg-black">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+</div>
+<span class="font-mono text-xs font-bold text-green-400 tracking-wider">SYSTEM_OPERATIONAL</span>
+</div>
+<div class="hidden md:flex items-center gap-3">
+<div class="h-8 w-8 bg-ink rounded-full overflow-hidden border-2 border-ink">
+<img alt="User avatar profile picture" class="h-full w-full object-cover grayscale" data-alt="Grayscale portrait of a man looking serious" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt0X7HKuCOQj3cRy_FzVOcui6M00GW7sqffyMbdPbirXFf1DneKtT4idtoe1WSvLRk1ikAhaWPNVxZpw8EZp-NByQVqqVdjAnAAXosyOUn80p5YXQWfLxETI_PjVTdgMpZvJ0NepLoxySX471finFdgd52wl3Q_PTQm5_glF-g0bxtanWZNuqSyzrLi5Op3D1myMB16-oyH32TpcS2R_EMadFQXTUBmTXrvhYIQvE_cAijRtlvFN1lyBLtiOA7lxmxyPlPg9UAv1fo"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-6 md:p-10 max-w-[1600px] w-full mx-auto flex flex-col gap-8">
+<!-- Quick Actions / Alerts -->
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex-1 bg-white border-2 border-ink shadow-hard p-1 flex items-center justify-between">
+<div class="flex items-center gap-4 px-4 py-2 bg-yellow-50 w-full h-full border border-dashed border-ink/20">
+<span class="material-symbols-outlined text-secondary">warning</span>
+<p class="font-mono text-xs md:text-sm"><strong>ALERT:</strong> 3 new ad-blocker variants detected in EU-West region.</p>
+</div>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Stat Card 1: Recovered Revenue -->
+<div class="bg-white border-2 border-ink shadow-hard flex flex-col h-full relative group">
+<div class="absolute top-0 right-0 p-2 opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="p-6 flex flex-col justify-between h-full gap-4">
+<div class="flex flex-col gap-1">
+<h3 class="font-mono text-sm font-bold text-ink/60 uppercase tracking-widest">Recovered Today</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-sans font-black text-5xl md:text-6xl tracking-tighter text-ink">$420.50</span>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t-2 border-ink border-dashed">
+<span class="bg-green-100 text-green-700 border border-green-700 px-1 py-0.5 font-mono text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +12.5%
+                            </span>
+<span class="font-mono text-xs text-ink/60">vs yesterday</span>
+</div>
+</div>
+<!-- Decorative bottom stripe -->
+<div class="h-2 w-full bg-hazard border-t-2 border-ink"></div>
+</div>
+<!-- Stat Card 2: Active Connections -->
+<div class="bg-white border-2 border-ink shadow-hard flex flex-col h-full relative group">
+<div class="absolute top-0 right-0 p-2 opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<div class="p-6 flex flex-col justify-between h-full gap-4">
+<div class="flex flex-col gap-1">
+<h3 class="font-mono text-sm font-bold text-ink/60 uppercase tracking-widest">Active Tunnels</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-sans font-black text-5xl md:text-6xl tracking-tighter text-ink">8,492</span>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-4 border-t-2 border-ink border-dashed">
+<span class="text-secondary font-mono text-xs font-bold animate-pulse-slow">● LIVE STREAM</span>
+<span class="font-mono text-xs text-ink/60 ml-auto">98.2% Uptime</span>
+</div>
+</div>
+<!-- Decorative bottom stripe -->
+<div class="h-2 w-full bg-ink"></div>
+</div>
+<!-- Stat Card 3: API Vault -->
+<div class="bg-primary border-2 border-ink shadow-hard flex flex-col h-full relative overflow-hidden">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-white border-2 border-ink rotate-45 z-0 opacity-20"></div>
+<div class="p-6 flex flex-col justify-between h-full gap-4 relative z-10">
+<div class="flex items-center justify-between">
+<h3 class="font-mono text-sm font-bold text-ink uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                                API Key Vault
+                            </h3>
+<div class="px-2 py-0.5 bg-black text-primary font-mono text-[10px] font-bold">PRODUCTION</div>
+</div>
+<div class="bg-white border-2 border-ink p-1">
+<div class="bg-gray-100 border border-ink/20 p-3 flex items-center justify-between gap-2">
+<code class="font-mono text-sm font-bold text-ink tracking-widest">sk_live_••••••••</code>
+</div>
+</div>
+<button class="w-full mt-2 bg-black text-primary hover:bg-ink/90 border-2 border-transparent active:border-white h-10 flex items-center justify-center gap-2 transition-all group">
+<span class="font-mono text-sm font-bold group-hover:tracking-widest transition-all">REVEAL_KEY</span>
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Live Traffic Table Section -->
+<div class="flex flex-col gap-4">
+<div class="flex items-end justify-between border-b-2 border-ink pb-2">
+<div class="flex flex-col">
+<h2 class="font-mono text-xl font-bold uppercase">Live Traffic Stream</h2>
+<p class="font-mono text-xs text-ink/60">Real-time proxy requests handled by StealthAd nodes.</p>
+</div>
+<div class="hidden md:flex gap-2">
+<button class="px-3 py-1 border-2 border-ink bg-white hover:bg-surface text-xs font-mono font-bold flex items-center gap-2 shadow-hard-sm active:shadow-none active:translate-y-0.5">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+                            REFRESH
+                        </button>
+<button class="px-3 py-1 border-2 border-ink bg-white hover:bg-surface text-xs font-mono font-bold flex items-center gap-2 shadow-hard-sm active:shadow-none active:translate-y-0.5">
+<span class="material-symbols-outlined text-[14px]">download</span>
+                            EXPORT_CSV
+                        </button>
+</div>
+</div>
+<div class="w-full overflow-x-auto border-2 border-ink shadow-hard bg-white">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-100 border-b-2 border-ink text-xs font-mono uppercase tracking-wider text-ink/70">
+<th class="p-4 border-r-2 border-ink w-48">Timestamp</th>
+<th class="p-4 border-r-2 border-ink w-32">Status</th>
+<th class="p-4 border-r-2 border-ink">Source IP (Anon)</th>
+<th class="p-4 border-r-2 border-ink">Ad Unit ID</th>
+<th class="p-4 border-r-2 border-ink">Method</th>
+<th class="p-4 text-right">Rev. Impact</th>
+</tr>
+</thead>
+<tbody class="font-mono text-sm">
+<!-- Row 1 -->
+<tr class="border-b-2 border-ink hover:bg-yellow-50 transition-colors group cursor-pointer">
+<td class="p-4 border-r-2 border-ink text-ink/60 group-hover:text-ink">2023-10-24 09:42:12</td>
+<td class="p-4 border-r-2 border-ink">
+<span class="inline-flex items-center px-2 py-0.5 border border-green-700 bg-green-100 text-green-800 text-[10px] font-bold uppercase tracking-wider">
+                                        RECOVERED
+                                    </span>
+</td>
+<td class="p-4 border-r-2 border-ink">192.168.x.x</td>
+<td class="p-4 border-r-2 border-ink font-bold">au_top_banner_01</td>
+<td class="p-4 border-r-2 border-ink text-xs">
+<span class="bg-gray-200 px-1 border border-gray-400">PROXY_V2</span>
+</td>
+<td class="p-4 text-right font-bold text-green-700">+$0.045</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b-2 border-ink hover:bg-yellow-50 transition-colors group cursor-pointer">
+<td class="p-4 border-r-2 border-ink text-ink/60 group-hover:text-ink">2023-10-24 09:42:08</td>
+<td class="p-4 border-r-2 border-ink">
+<span class="inline-flex items-center px-2 py-0.5 border border-green-700 bg-green-100 text-green-800 text-[10px] font-bold uppercase tracking-wider">
+                                        RECOVERED
+                                    </span>
+</td>
+<td class="p-4 border-r-2 border-ink">10.0.0.x</td>
+<td class="p-4 border-r-2 border-ink font-bold">au_sidebar_rect</td>
+<td class="p-4 border-r-2 border-ink text-xs">
+<span class="bg-gray-200 px-1 border border-gray-400">SW_INJECT</span>
+</td>
+<td class="p-4 text-right font-bold text-green-700">+$0.120</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b-2 border-ink hover:bg-yellow-50 transition-colors group cursor-pointer">
+<td class="p-4 border-r-2 border-ink text-ink/60 group-hover:text-ink">2023-10-24 09:41:55</td>
+<td class="p-4 border-r-2 border-ink">
+<span class="inline-flex items-center px-2 py-0.5 border border-orange-700 bg-orange-100 text-orange-800 text-[10px] font-bold uppercase tracking-wider">
+                                        BYPASSED
+                                    </span>
+</td>
+<td class="p-4 border-r-2 border-ink">172.16.x.x</td>
+<td class="p-4 border-r-2 border-ink font-bold">au_footer_sticky</td>
+<td class="p-4 border-r-2 border-ink text-xs">
+<span class="bg-gray-200 px-1 border border-gray-400">DIRECT</span>
+</td>
+<td class="p-4 text-right font-bold text-ink/40">$0.000</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b-2 border-ink hover:bg-yellow-50 transition-colors group cursor-pointer">
+<td class="p-4 border-r-2 border-ink text-ink/60 group-hover:text-ink">2023-10-24 09:41:42</td>
+<td class="p-4 border-r-2 border-ink">
+<span class="inline-flex items-center px-2 py-0.5 border border-green-700 bg-green-100 text-green-800 text-[10px] font-bold uppercase tracking-wider">
+                                        RECOVERED
+                                    </span>
+</td>
+<td class="p-4 border-r-2 border-ink">192.168.x.x</td>
+<td class="p-4 border-r-2 border-ink font-bold">au_top_banner_01</td>
+<td class="p-4 border-r-2 border-ink text-xs">
+<span class="bg-gray-200 px-1 border border-gray-400">PROXY_V2</span>
+</td>
+<td class="p-4 text-right font-bold text-green-700">+$0.045</td>
+</tr>
+<!-- Row 5 (Loading/Empty State Simulation) -->
+<tr class="hover:bg-yellow-50 transition-colors">
+<td class="p-4 border-r-2 border-ink font-mono text-xs animate-pulse text-ink/40">LOADING_DATA...</td>
+<td class="p-4 border-r-2 border-ink">
+<div class="h-4 w-16 bg-gray-200 animate-pulse"></div>
+</td>
+<td class="p-4 border-r-2 border-ink">
+<div class="h-4 w-24 bg-gray-200 animate-pulse"></div>
+</td>
+<td class="p-4 border-r-2 border-ink">
+<div class="h-4 w-32 bg-gray-200 animate-pulse"></div>
+</td>
+<td class="p-4 border-r-2 border-ink">
+<div class="h-4 w-16 bg-gray-200 animate-pulse"></div>
+</td>
+<td class="p-4 text-right">
+<div class="h-4 w-12 bg-gray-200 animate-pulse ml-auto"></div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Terminal/Log Preview -->
+<div class="bg-black text-white border-2 border-ink shadow-hard font-mono text-xs p-4 overflow-hidden">
+<div class="flex items-center justify-between border-b border-white/20 pb-2 mb-2">
+<span class="font-bold text-primary">&gt; SYSTEM_LOGS</span>
+<span class="text-white/40">tail -f /var/log/stealth-ad.log</span>
+</div>
+<div class="space-y-1 h-32 overflow-hidden opacity-80">
+<p><span class="text-green-400">[INFO]</span> Service worker registered successfully.</p>
+<p><span class="text-primary">[WARN]</span> Latency spike detected on eu-central-1 (45ms).</p>
+<p><span class="text-green-400">[INFO]</span> Request ID #99281 recovered via tunnel.</p>
+<p><span class="text-green-400">[INFO]</span> Request ID #99282 recovered via tunnel.</p>
+<p><span class="text-blue-400">[DEBUG]</span> Handshake acknowledged.</p>
+<p class="animate-pulse"><span class="text-white">_</span></p>
+</div>
+</div>
+</div>
+</main>
+</body></html>

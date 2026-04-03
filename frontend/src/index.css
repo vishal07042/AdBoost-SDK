@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@source "../stitch (2)/stitch/**/*.html";
+
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+@theme {
+  --color-primary: #ffc107;
+  --color-primary-hover: #ffd54f;
+  --color-secondary: #e65100;
+  --color-ink: #111111;
+  --color-surface: #f8f9fa;
+  --color-code-bg: #f5f5f5;
+  --color-bg-light: #ffffff;
+  --color-bg-dark: #111111;
+  --color-bg-off: #f8f9fa;
+  --color-bg-code: #f5f5f5;
+  --color-background-light: #ffffff;
+  --color-background-dark: #111111;
+  --color-success: #00c853;
+
+  --color-amber-primary: #ffc107;
+  --color-amber-secondary: #e65100;
+  --color-amber-ink: #111111;
+  --color-amber-bg: #ffffff;
+  --color-amber-surface: #f8f9fa;
+  --color-amber-code: #f5f5f5;
+
+  --font-sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: "JetBrains Mono", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-code: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --shadow-hard: 4px 4px 0 0 #111111;
+  --shadow-hard-sm: 2px 2px 0 0 #111111;
+  --shadow-hard-hover: 6px 6px 0 0 #111111;
+  --shadow-hard-active: 0 0 0 0 #111111;
+
+  --animate-blink: blink 1s step-end infinite;
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-flow-down: flow-down 1.5s linear infinite;
+  --animate-glitch: glitch 1s linear infinite;
+  --animate-pulse-slow: pulse-opacity 2s ease-in-out infinite;
+}
+
+@layer base {
+  body {
+    color: #111111;
+    background: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "JetBrains Mono", monospace;
+  }
+}
+
+@layer utilities {
+  .btn-industrial {
+    transition: all 0.1s ease;
+  }
+
+  .btn-industrial:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+
+  .hazard-bar,
+  .bg-hazard,
+  .bg-hazard-stripe,
+  .bg-hazard-stripes {
+    background: repeating-linear-gradient(
+      45deg,
+      #ffc107,
+      #ffc107 10px,
+      #111111 10px,
+      #111111 20px
+    );
+  }
+
+  .bg-hazard-stripe-sm {
+    background: repeating-linear-gradient(
+      45deg,
+      #ffc107,
+      #ffc107 5px,
+      #111111 5px,
+      #111111 10px
+    );
+  }
+
+  .bg-grid-pattern {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, #f0f0f0 1px, transparent 1px),
+      linear-gradient(to bottom, #f0f0f0 1px, transparent 1px);
+  }
+
+  .pattern-diagonal-lines-sm {
+    background-image: repeating-linear-gradient(
+      45deg,
+      #e6510020 0,
+      #e6510020 1px,
+      transparent 0,
+      transparent 50%
+    );
+    background-size: 10px 10px;
+  }
+
+  .brutal-border {
+    border: 2px solid #111111;
+  }
+
+  .brutal-border-t {
+    border-top: 2px solid #111111;
+  }
+
+  .brutal-border-r {
+    border-right: 2px solid #111111;
+  }
+
+  .brutal-border-b {
+    border-bottom: 2px solid #111111;
+  }
+
+  .brutal-border-l {
+    border-left: 2px solid #111111;
+  }
+
+  .no-radius {
+    border-radius: 0;
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1px #111;
+    color: transparent;
+  }
+
+  .ascii-art {
+    white-space: pre;
+    font-size: 10px;
+    line-height: 10px;
+    overflow-x: hidden;
+  }
+
+  @media (min-width: 640px) {
+    .ascii-art {
+      font-size: 14px;
+      line-height: 14px;
+    }
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes flow-down {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes glitch {
+  2%,
+  64% {
+    transform: translate(2px, 0) skew(0deg);
+  }
+
+  4%,
+  60% {
+    transform: translate(-2px, 0) skew(0deg);
+  }
+
+  62% {
+    transform: translate(0, 0) skew(5deg);
+  }
+}
+
+@keyframes pulse-opacity {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}

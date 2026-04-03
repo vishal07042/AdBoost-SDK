@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StealthAd - Fleet Pricing</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFC107",     // Marigold
+                        "secondary": "#E65100",   // Burnt Orange
+                        "ink": "#111111",         // Black/Border
+                        "surface": "#F8F9FA",     // Off-white
+                        "code-bg": "#F5F5F5",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    boxShadow: {
+                        "hard": "4px 4px 0px 0px #111111",
+                        "hard-sm": "2px 2px 0px 0px #111111",
+                    },
+                    borderWidth: {
+                        "3": "3px",
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .bg-hazard-stripes {
+                background-image: repeating-linear-gradient(
+                    45deg,
+                    #FFC107,
+                    #FFC107 10px,
+                    #111111 10px,
+                    #111111 20px
+                );
+            }
+            .bg-grid-pattern {
+                background-image: linear-gradient(#E5E5E5 1px, transparent 1px),
+                linear-gradient(90deg, #E5E5E5 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-ink font-sans antialiased overflow-x-hidden">
+<div class="min-h-screen flex flex-col bg-grid-pattern">
+<!-- Navbar (Reused & Adapted) -->
+<header class="sticky top-0 z-50 flex w-full flex-col bg-white border-b-2 border-ink">
+<div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto w-full">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-ink text-primary flex items-center justify-center">
+<span class="material-symbols-outlined font-bold">terminal</span>
+</div>
+<h2 class="text-ink text-xl font-mono font-bold tracking-tighter uppercase">STEALTH_AD</h2>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex items-center gap-8">
+<a class="text-ink text-sm font-mono font-medium hover:text-secondary uppercase decoration-2 underline-offset-4 hover:underline" href="#">Protocol</a>
+<a class="text-ink text-sm font-mono font-medium hover:text-secondary uppercase decoration-2 underline-offset-4 hover:underline" href="#">Docs</a>
+<a class="text-ink text-sm font-mono font-medium hover:text-secondary uppercase decoration-2 underline-offset-4 hover:underline" href="#">Pricing</a>
+</nav>
+<button class="flex cursor-pointer items-center justify-center bg-primary border-2 border-ink shadow-hard px-6 py-2 transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none hover:bg-[#ffca2c]">
+<span class="text-ink text-sm font-mono font-bold uppercase">GET API KEY</span>
+</button>
+</div>
+<button class="md:hidden p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center justify-center py-20 px-4 md:px-8">
+<div class="max-w-7xl w-full flex flex-col items-center">
+<!-- Page Header -->
+<div class="text-center mb-16 space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 border-2 border-ink bg-surface shadow-hard-sm mb-4">
+<span class="size-2 bg-green-500 rounded-full animate-pulse"></span>
+<span class="text-xs font-mono font-bold tracking-wider">SYSTEM_OPERATIONAL</span>
+</div>
+<h1 class="text-5xl md:text-6xl font-mono font-bold text-ink uppercase tracking-tight">Fleet Pricing</h1>
+<p class="text-ink/80 text-lg md:text-xl font-medium max-w-2xl mx-auto">
+                        Select your load capacity. Deploy infrastructure. <br class="hidden md:block"/>Recover lost revenue immediately.
+                    </p>
+</div>
+<!-- Pricing Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 w-full max-w-6xl items-start md:gap-0 gap-8">
+<!-- Tier 1: Starter -->
+<div class="flex flex-col border-2 border-ink bg-white relative z-10 md:mr-[-2px]">
+<div class="bg-surface border-b-2 border-ink p-6">
+<h3 class="font-mono text-2xl font-bold uppercase">Starter</h3>
+<p class="font-mono text-xs mt-2 text-gray-600">FOR INDEPENDENT OPERATORS</p>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="mb-8">
+<span class="font-sans text-5xl font-black text-ink">$0</span>
+<span class="font-mono text-lg text-gray-600">/mo</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-3">
+<span class="mt-1 text-xs">■</span>
+<span class="font-medium text-sm">1 Domain License</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="mt-1 text-xs">■</span>
+<span class="font-medium text-sm">10k Recovered Impressions</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="mt-1 text-xs">■</span>
+<span class="font-medium text-sm">Basic Community Support</span>
+</li>
+<li class="flex items-start gap-3 text-gray-400">
+<span class="mt-1 text-xs text-gray-300">□</span>
+<span class="font-medium text-sm decoration-gray-300 line-through">Analytics Dashboard</span>
+</li>
+<li class="flex items-start gap-3 text-gray-400">
+<span class="mt-1 text-xs text-gray-300">□</span>
+<span class="font-medium text-sm decoration-gray-300 line-through">SLA Guarantee</span>
+</li>
+</ul>
+<a class="w-full text-center py-3 border-2 border-ink font-mono font-bold text-sm uppercase hover:bg-surface transition-colors" href="#">
+                                Initiate_Free
+                            </a>
+</div>
+</div>
+<!-- Tier 2: Heavy Duty (Hero) -->
+<div class="flex flex-col border-4 border-ink bg-white relative z-20 md:-mt-4 shadow-hard md:shadow-[8px_8px_0px_0px_#111]">
+<!-- Hazard Stripe Top Border -->
+<div class="h-3 w-full bg-hazard-stripes border-b-4 border-ink"></div>
+<div class="bg-primary border-b-4 border-ink p-6 relative overflow-hidden">
+<div class="absolute top-2 right-2 border-2 border-ink bg-white px-2 py-1 rotate-2 shadow-hard-sm">
+<span class="text-[10px] font-mono font-bold uppercase">Most Popular</span>
+</div>
+<h3 class="font-mono text-2xl font-bold uppercase">Heavy Duty</h3>
+<p class="font-mono text-xs mt-2 text-ink/80 font-bold">FOR SCALING BUSINESSES</p>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="mb-8">
+<span class="font-sans text-6xl font-black text-ink">$49</span>
+<span class="font-mono text-lg text-gray-600">/mo</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-lg leading-none text-secondary">check_box</span>
+<span class="font-bold text-sm">5 Domain Licenses</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-lg leading-none text-secondary">check_box</span>
+<span class="font-bold text-sm">Unlimited Recovery</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-lg leading-none text-secondary">check_box</span>
+<span class="font-bold text-sm">Priority Ticket Support</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-lg leading-none text-secondary">check_box</span>
+<span class="font-bold text-sm">Real-time Analytics</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-lg leading-none text-secondary">check_box</span>
+<span class="font-bold text-sm">Custom Whitelisting</span>
+</li>
+</ul>
+<button class="w-full py-4 bg-ink text-primary border-2 border-transparent font-mono font-bold text-sm uppercase hover:bg-secondary hover:text-white transition-colors">
+                                Deploy System
+                            </button>
+</div>
+</div>
+<!-- Tier 3: Industrial -->
+<div class="flex flex-col border-2 border-ink bg-white relative z-10 md:ml-[-2px]">
+<div class="bg-surface border-b-2 border-ink p-6">
+<h3 class="font-mono text-2xl font-bold uppercase">Industrial</h3>
+<p class="font-mono text-xs mt-2 text-gray-600">FOR ENTERPRISE INFRASTRUCTURE</p>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="mb-8">
+<span class="font-sans text-4xl font-black text-ink">CUSTOM</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-3">
+<span class="mt-1 text-xs">■</span>
+<span class="font-medium text-sm">Unlimited Domains</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="mt-1 text-xs">■</span>
+<span class="font-medium text-sm">On-Premise Deployment</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="mt-1 text-xs">■</span>
+<span class="font-medium text-sm">99.9% Uptime SLA</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="mt-1 text-xs">■</span>
+<span class="font-medium text-sm">Dedicated Solutions Engineer</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="mt-1 text-xs">■</span>
+<span class="font-medium text-sm">Audit Logs &amp; SSO</span>
+</li>
+</ul>
+<a class="w-full text-center py-3 border-2 border-ink font-mono font-bold text-sm uppercase hover:bg-surface transition-colors" href="#">
+                                Contact_Sales
+                            </a>
+</div>
+</div>
+</div>
+<!-- FAQ Teaser -->
+<div class="mt-20 w-full max-w-4xl border-t-2 border-ink pt-10 px-4">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div>
+<h3 class="font-mono text-xl font-bold uppercase mb-2">Technical Specifications?</h3>
+<p class="text-sm font-medium text-gray-600 max-w-md">Need to understand the packet routing architecture before procurement? Review our engineering documentation.</p>
+</div>
+<a class="flex items-center gap-2 text-sm font-mono font-bold border-b-2 border-primary hover:bg-primary/20 px-1 transition-colors" href="#">
+                            READ_DOCS <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="border-t-2 border-ink bg-surface py-12">
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col gap-2">
+<h4 class="font-mono font-bold text-lg uppercase">Stealth_Ad Inc.</h4>
+<p class="text-xs text-gray-500 font-mono">© 2023 HEAVY MACHINERY FOR THE WEB.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-ink hover:text-secondary" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-ink hover:text-secondary" href="#"><span class="material-symbols-outlined">code</span></a>
+<a class="text-ink hover:text-secondary" href="#"><span class="material-symbols-outlined">policy</span></a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

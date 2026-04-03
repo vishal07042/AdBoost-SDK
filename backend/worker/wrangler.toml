@@ -1,0 +1,14 @@
+name = "adsdk-worker"
+main = "src/worker.js"
+compatibility_date = "2025-12-01"
+
+[vars]
+CLICK_REDIRECT_BASE = "https://example.com"
+
+[[kv_namespaces]]
+binding = "ADS_KV"
+id = "replace-with-real-kv-id"
+
+[[r2_buckets]]
+binding = "ADS_MEDIA"
+bucket_name = "replace-with-real-r2-bucket"

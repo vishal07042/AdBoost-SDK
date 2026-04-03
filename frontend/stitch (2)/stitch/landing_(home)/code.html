@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StealthAd - Industrial Ad Revenue Recovery SDK</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFC107", // Marigold
+                        "secondary": "#E65100", // Burnt Orange
+                        "ink": "#111111", // Black
+                        "bg-light": "#FFFFFF",
+                        "bg-dark": "#111111", // For dark mode backgrounds if needed, though design specifies white
+                        "surface": "#F8F9FA",
+                    },
+                    fontFamily: {
+                        "display": ["JetBrains Mono", "monospace"],
+                        "sans": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    boxShadow: {
+                        "hard": "4px 4px 0px 0px #111111",
+                        "hard-sm": "2px 2px 0px 0px #111111",
+                    },
+                    borderWidth: {
+                        "3": "3px",
+                    },
+                    animation: {
+                        "blink": "blink 1s step-end infinite",
+                        "marquee": "marquee 25s linear infinite",
+                    },
+                    keyframes: {
+                        blink: {
+                            "0%, 100%": { opacity: "1" },
+                            "50%": { opacity: "0" },
+                        },
+                        marquee: {
+                            "0%": { transform: "translateX(0%)" },
+                            "100%": { transform: "translateX(-100%)" },
+                        },
+                    },
+                    backgroundImage: {
+                        'hazard-stripe': "repeating-linear-gradient(45deg, #FFC107, #FFC107 10px, #111111 10px, #111111 20px)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Base styles for the brutalist industrial look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #111111;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .btn-industrial {
+            transition: all 0.1s ease;
+        }
+
+        .btn-industrial:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+        
+        .hazard-bar {
+            background: repeating-linear-gradient(
+                -45deg,
+                #FFC107,
+                #FFC107 10px,
+                #111111 10px,
+                #111111 20px
+            );
+        }
+
+        /* Hide scrollbar for cleaner look in specific areas if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-bg-light overflow-x-hidden">
+<!-- Navbar -->
+<nav class="border-b-2 border-ink bg-bg-light sticky top-0 z-50">
+<div class="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-ink flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">shield_lock</span>
+</div>
+<span class="font-display font-bold text-xl tracking-tighter">STEALTH_AD</span>
+</div>
+<!-- Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-mono text-sm hover:underline decoration-2 underline-offset-4 font-bold" href="#">HOW_IT_WORKS</a>
+<a class="font-mono text-sm hover:underline decoration-2 underline-offset-4 font-bold" href="#">DOCS</a>
+<a class="font-mono text-sm hover:underline decoration-2 underline-offset-4 font-bold" href="#">PRICING</a>
+<div class="h-4 w-[2px] bg-ink mx-2"></div>
+<a class="font-mono text-sm hover:text-secondary font-bold" href="#">LOGIN</a>
+<button class="btn-industrial bg-primary border-2 border-ink shadow-hard px-5 py-2 font-mono text-sm font-bold flex items-center gap-2 hover:bg-[#FFD54F]">
+                    DEPLOY SDK
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden p-2 border-2 border-ink shadow-hard-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+<span class="material-symbols-outlined block">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<main class="border-b-2 border-ink relative">
+<div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-64px-48px)]">
+<!-- Left: Content -->
+<div class="p-8 lg:p-16 flex flex-col justify-center border-b-2 lg:border-b-0 lg:border-r-2 border-ink bg-[url('https://www.transparenttextures.com/patterns/graphy.png')]">
+<div class="inline-flex items-center gap-2 border-2 border-ink bg-surface px-3 py-1 w-fit mb-6 shadow-hard-sm">
+<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+<span class="font-mono text-xs font-bold">SYSTEM OPERATIONAL v2.4.0</span>
+</div>
+<h1 class="text-5xl lg:text-7xl font-black leading-[0.9] tracking-tighter mb-6">
+                    BYPASS<br/>
+                    AD BLOCKERS.<br/>
+<span class="text-secondary">RECOVER<br/>REVENUE.</span>
+</h1>
+<p class="font-sans text-lg lg:text-xl font-medium leading-relaxed max-w-md mb-10 text-gray-800">
+                    StealthAd is a server-side proxy SDK that recovers lost ad revenue by bypassing client-side ad blockers undetected. Reclaim 20-30% of lost impressions.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="btn-industrial h-14 px-8 bg-primary border-2 border-ink shadow-hard flex items-center justify-center gap-3 font-mono text-lg font-bold hover:bg-[#FFD54F]">
+<span class="material-symbols-outlined">rocket_launch</span>
+                        DEPLOY NOW
+                    </button>
+<button class="btn-industrial h-14 px-8 bg-surface border-2 border-ink shadow-hard flex items-center justify-center gap-3 font-mono text-lg font-bold hover:bg-white">
+<span class="material-symbols-outlined">terminal</span>
+                        READ DOCS
+                    </button>
+</div>
+<div class="mt-12 flex items-center gap-4 text-sm font-mono font-bold text-gray-500">
+<span>TRUSTED BY ENGINEERS AT:</span>
+<div class="flex gap-4 opacity-70 grayscale">
+<!-- Placeholder logos represented by text for simplicity/reliability without external assets -->
+<span class="border-b-2 border-gray-400 pb-0.5">MEDIACORP</span>
+<span class="border-b-2 border-gray-400 pb-0.5">ADSTACK</span>
+<span class="border-b-2 border-gray-400 pb-0.5">PUBLISHER_INC</span>
+</div>
+</div>
+</div>
+<!-- Right: Interactive Terminal -->
+<div class="bg-surface flex items-center justify-center p-8 lg:p-16 relative overflow-hidden">
+<!-- Decorative background grid -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#111 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="w-full max-w-lg bg-ink border-2 border-ink shadow-hard text-white font-mono text-sm relative z-10">
+<!-- Terminal Header -->
+<div class="flex items-center justify-between px-4 py-2 border-b-2 border-gray-700 bg-[#1a1a1a]">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-500 border border-red-700"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500 border border-yellow-700"></div>
+<div class="w-3 h-3 rounded-full bg-green-500 border border-green-700"></div>
+</div>
+<div class="text-xs text-gray-400">bash — 80x24</div>
+</div>
+<!-- Terminal Body -->
+<div class="p-6 h-[400px] overflow-y-auto font-mono text-xs sm:text-sm leading-relaxed">
+<div class="mb-4">
+<span class="text-primary">user@dev-machine</span>:<span class="text-blue-400">~/project</span>$ <span class="typing-effect">npm install stealth-ad-sdk</span>
+</div>
+<div class="text-gray-400 mb-2">
+                            [+] Fetching stealth-ad-sdk@latest...<br/>
+                            [+] Verifying integrity...<br/>
+                            [+] Installing dependencies...
+                        </div>
+<div class="mb-4">
+<span class="text-green-400">✔ Installation complete.</span> <span class="text-gray-500">(2.4s)</span>
+</div>
+<div class="mb-2">
+<span class="text-primary">user@dev-machine</span>:<span class="text-blue-400">~/project</span>$ cat index.js
+                        </div>
+<div class="bg-[#1a1a1a] p-4 border border-gray-700 mb-4 text-gray-300">
+<span class="text-purple-400">import</span> { <span class="text-yellow-400">Stealth</span> } <span class="text-purple-400">from</span> <span class="text-green-400">'stealth-ad-sdk'</span>;<br/><br/>
+<span class="text-gray-500">// Initialize proxy tunnel</span><br/>
+<span class="text-purple-400">const</span> adProxy = <span class="text-purple-400">new</span> <span class="text-yellow-400">Stealth</span>({<br/>
+                              apiKey: <span class="text-green-400">'sk_live_8923...'</span>,<br/>
+                              mode: <span class="text-green-400">'aggressive'</span><br/>
+                            });<br/><br/>
+<span class="text-purple-400">await</span> adProxy.<span class="text-blue-400">connect</span>();
+                        </div>
+<div>
+<span class="text-primary">user@dev-machine</span>:<span class="text-blue-400">~/project</span>$ <span class="animate-blink">_</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Hazard Divider -->
+<div class="h-4 hazard-bar border-b-2 border-ink"></div>
+<!-- Ticker Section -->
+<div class="bg-ink text-primary py-3 border-b-2 border-ink overflow-hidden whitespace-nowrap font-mono font-bold text-sm tracking-widest relative">
+<div class="animate-marquee inline-block">
+            GLOBAL REVENUE RECOVERED: $14,203,991 <span class="mx-4 text-white">///</span> 
+            ACTIVE NODES: 8,400 <span class="mx-4 text-white">///</span> 
+            BLOCKS BYPASSED: 42M <span class="mx-4 text-white">///</span> 
+            UPTIME: 99.99% <span class="mx-4 text-white">///</span> 
+            THREAT LEVEL: LOW <span class="mx-4 text-white">///</span>
+            GLOBAL REVENUE RECOVERED: $14,203,991 <span class="mx-4 text-white">///</span> 
+            ACTIVE NODES: 8,400 <span class="mx-4 text-white">///</span> 
+            BLOCKS BYPASSED: 42M <span class="mx-4 text-white">///</span> 
+            UPTIME: 99.99% <span class="mx-4 text-white">///</span> 
+            THREAT LEVEL: LOW <span class="mx-4 text-white">///</span>
+</div>
+</div>
+<!-- Features Grid -->
+<section class="bg-surface py-20 px-6">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<h2 class="text-4xl font-bold mb-4">INDUSTRIAL GRADE<br/>INFRASTRUCTURE</h2>
+<p class="font-sans text-lg max-w-xl">Built for high-volume publishers who can't afford revenue leakage. Our proxy technology is battle-tested.</p>
+</div>
+<a class="font-mono font-bold border-b-2 border-ink pb-1 hover:text-secondary flex items-center gap-2" href="#">
+                    VIEW TECHNICAL SPECS <span class="material-symbols-outlined text-sm">arrow_outward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-2 border-ink bg-white shadow-hard">
+<!-- Feature 1 -->
+<div class="p-8 border-b-2 lg:border-b-0 lg:border-r-2 border-ink group hover:bg-[#FFFBEA] transition-colors relative">
+<div class="absolute top-4 right-4 text-xs font-mono font-bold text-gray-400">01</div>
+<div class="w-12 h-12 bg-ink text-primary flex items-center justify-center mb-6 border-2 border-transparent group-hover:border-primary">
+<span class="material-symbols-outlined text-3xl">vpn_lock</span>
+</div>
+<h3 class="text-lg font-bold mb-3">UNDETECTABLE PROXY</h3>
+<p class="font-sans text-sm text-gray-700 leading-relaxed">
+                        Our server-side rotation algorithm makes traffic indistinguishable from organic user behavior.
+                    </p>
+</div>
+<!-- Feature 2 -->
+<div class="p-8 border-b-2 md:border-r-2 lg:border-b-0 border-ink group hover:bg-[#FFFBEA] transition-colors relative">
+<div class="absolute top-4 right-4 text-xs font-mono font-bold text-gray-400">02</div>
+<div class="w-12 h-12 bg-ink text-primary flex items-center justify-center mb-6 border-2 border-transparent group-hover:border-primary">
+<span class="material-symbols-outlined text-3xl">javascript</span>
+</div>
+<h3 class="text-lg font-bold mb-3">DROP-IN SDK</h3>
+<p class="font-sans text-sm text-gray-700 leading-relaxed">
+                        Zero config required. Paste our 2KB snippet and start recovering revenue instantly.
+                    </p>
+</div>
+<!-- Feature 3 -->
+<div class="p-8 border-b-2 lg:border-b-0 lg:border-r-2 border-ink group hover:bg-[#FFFBEA] transition-colors relative">
+<div class="absolute top-4 right-4 text-xs font-mono font-bold text-gray-400">03</div>
+<div class="w-12 h-12 bg-ink text-primary flex items-center justify-center mb-6 border-2 border-transparent group-hover:border-primary">
+<span class="material-symbols-outlined text-3xl">monitoring</span>
+</div>
+<h3 class="text-lg font-bold mb-3">ANALYTICS STREAM</h3>
+<p class="font-sans text-sm text-gray-700 leading-relaxed">
+                        Real-time dashboard showing exactly how much revenue is being saved from AdBlock users.
+                    </p>
+</div>
+<!-- Feature 4 -->
+<div class="p-8 group hover:bg-[#FFFBEA] transition-colors relative">
+<div class="absolute top-4 right-4 text-xs font-mono font-bold text-gray-400">04</div>
+<div class="w-12 h-12 bg-ink text-primary flex items-center justify-center mb-6 border-2 border-transparent group-hover:border-primary">
+<span class="material-symbols-outlined text-3xl">shield</span>
+</div>
+<h3 class="text-lg font-bold mb-3">COMPLIANCE READY</h3>
+<p class="font-sans text-sm text-gray-700 leading-relaxed">
+                        Fully GDPR and CCPA compliant. We proxy the ad request, not the user's personal data.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom CTA / Footer -->
+<footer class="bg-ink text-white pt-20 pb-10 border-t-2 border-ink">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-start mb-16 gap-10">
+<div class="max-w-xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">shield_lock</span>
+<span class="font-display font-bold text-2xl tracking-tighter">STEALTH_AD</span>
+</div>
+<h2 class="text-3xl md:text-5xl mb-6 font-bold leading-tight">READY TO STOP THE BLEEDING?</h2>
+<div class="flex flex-wrap gap-4">
+<button class="btn-industrial bg-primary text-ink border-2 border-primary shadow-[4px_4px_0px_0px_#FFFFFF] px-6 py-3 font-mono font-bold hover:bg-[#FFD54F]">
+                            GET STARTED FREE
+                        </button>
+<button class="btn-industrial bg-transparent text-white border-2 border-white px-6 py-3 font-mono font-bold hover:bg-white hover:text-ink">
+                            CONTACT SALES
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-10 font-mono text-sm">
+<div class="flex flex-col gap-4">
+<h4 class="text-gray-500 font-bold mb-2">PRODUCT</h4>
+<a class="hover:text-primary" href="#">FEATURES</a>
+<a class="hover:text-primary" href="#">INTEGRATIONS</a>
+<a class="hover:text-primary" href="#">PRICING</a>
+<a class="hover:text-primary" href="#">CHANGELOG</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="text-gray-500 font-bold mb-2">RESOURCES</h4>
+<a class="hover:text-primary" href="#">DOCUMENTATION</a>
+<a class="hover:text-primary" href="#">API REFERENCE</a>
+<a class="hover:text-primary" href="#">STATUS</a>
+<a class="hover:text-primary" href="#">GITHUB</a>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-gray-500">
+<p>© 2024 STEALTH AD TECHNOLOGIES INC. ALL SYSTEMS NOMINAL.</p>
+<div class="flex gap-6">
+<a class="hover:text-white" href="#">PRIVACY_POLICY</a>
+<a class="hover:text-white" href="#">TERMS_OF_SERVICE</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

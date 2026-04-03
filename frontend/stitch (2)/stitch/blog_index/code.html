@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amber SDK - Engineering Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "amber-primary": "#FFC107",
+                        "amber-secondary": "#E65100",
+                        "amber-ink": "#111111",
+                        "amber-bg": "#FFFFFF",
+                        "amber-surface": "#F8F9FA",
+                        "amber-code": "#F5F5F5",
+                    },
+                    fontFamily: {
+                        "sans": ['Inter', 'sans-serif'],
+                        "mono": ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        "hard": "4px 4px 0px 0px #111111",
+                        "hard-sm": "2px 2px 0px 0px #111111",
+                        "hard-hover": "6px 6px 0px 0px #111111",
+                    },
+                    backgroundImage: {
+                        'hazard-stripe': 'repeating-linear-gradient(45deg, #FFC107, #FFC107 10px, #111111 10px, #111111 20px)',
+                        'hazard-stripe-sm': 'repeating-linear-gradient(45deg, #FFC107, #FFC107 5px, #111111 5px, #111111 10px)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Utilities for Brutalism */
+        .brutal-border {
+            border: 2px solid #111111;
+        }
+        .brutal-border-b {
+            border-bottom: 2px solid #111111;
+        }
+        .brutal-border-t {
+            border-top: 2px solid #111111;
+        }
+        .brutal-border-r {
+            border-right: 2px solid #111111;
+        }
+        .no-radius {
+            border-radius: 0px;
+        }
+        
+        /* Custom Selection Color */
+        ::selection {
+            background-color: #FFC107;
+            color: #111111;
+        }
+
+        /* Hazard Hover Animation */
+        .group-hover-hazard:hover {
+            background-image: repeating-linear-gradient(45deg, #FFC107, #FFC107 5px, #fff 5px, #fff 10px);
+        }
+    </style>
+</head>
+<body class="bg-amber-bg text-amber-ink font-sans min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-amber-bg brutal-border-b">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+<!-- Logo Area -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-amber-primary brutal-border shadow-hard-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl font-bold">construction</span>
+</div>
+<div class="flex flex-col">
+<h1 class="font-mono font-bold text-xl leading-none tracking-tighter">AMBER_SDK</h1>
+<span class="font-mono text-xs text-amber-secondary tracking-widest">INDUSTRIAL_GRADE</span>
+</div>
+</div>
+<!-- Nav Links (Desktop) -->
+<nav class="hidden md:flex gap-8">
+<a class="font-mono font-bold text-sm hover:text-amber-secondary hover:underline decoration-2 underline-offset-4 decoration-amber-primary" href="#">DOCS</a>
+<a class="font-mono font-bold text-sm hover:text-amber-secondary hover:underline decoration-2 underline-offset-4 decoration-amber-primary" href="#">PRICING</a>
+<a class="font-mono font-bold text-sm bg-amber-primary px-2 py-0.5 brutal-border shadow-hard-sm hover:translate-y-0.5 hover:shadow-none transition-all" href="#">BLOG</a>
+<a class="font-mono font-bold text-sm hover:text-amber-secondary hover:underline decoration-2 underline-offset-4 decoration-amber-primary" href="#">DASHBOARD</a>
+</nav>
+<!-- CTA -->
+<div class="hidden md:block">
+<button class="bg-amber-ink text-amber-bg font-mono font-bold text-sm px-6 py-2 shadow-hard hover:bg-amber-secondary transition-colors duration-0 no-radius">
+                    GET_API_KEY
+                </button>
+</div>
+<!-- Mobile Menu Icon -->
+<div class="md:hidden">
+<button class="p-2 brutal-border shadow-hard-sm active:translate-y-0.5 active:shadow-none">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero / Title Section -->
+<section class="border-b-2 border-amber-ink bg-amber-surface">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative overflow-hidden">
+<!-- Decorative Hazard Stripe Background Element -->
+<div class="absolute top-0 right-0 w-32 h-full opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCI+CiAgPHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSJ3aGl0ZSIgLz4KICA8cGF0aCBkPSJNLTUgNUw1IC01TDUgNUw1IDE1IiBzdHJva2U9IiMxMTExMTEiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4=')]"></div>
+<div class="relative z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-ink text-amber-primary font-mono text-xs font-bold mb-4 shadow-hard-sm">
+<span class="w-2 h-2 bg-amber-primary rounded-none animate-pulse"></span>
+                        SYSTEM_STATUS: ONLINE
+                    </div>
+<h1 class="font-mono text-4xl md:text-6xl font-bold tracking-tight uppercase leading-none mb-6">
+                        Engineering<br class="hidden md:block"/>_Logs &amp; Insights
+                    </h1>
+<p class="font-sans text-lg md:text-xl max-w-2xl border-l-4 border-amber-primary pl-4 py-1 bg-white/50">
+                        Technical deep dives, revenue recovery reports, and patch notes from the Amber heavy machinery division.
+                    </p>
+</div>
+</div>
+<!-- Hazard Divider -->
+<div class="h-3 w-full bg-hazard-stripe border-t-2 border-amber-ink"></div>
+</section>
+<!-- Layout Grid -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Sidebar (Filters & Search) -->
+<aside class="lg:col-span-3 space-y-8">
+<!-- Search Component -->
+<div class="brutal-border p-4 shadow-hard bg-white">
+<label class="font-mono text-xs font-bold block mb-2 uppercase">Query_Database</label>
+<div class="flex">
+<span class="bg-amber-code brutal-border-t brutal-border-b brutal-border-l px-3 py-2 font-mono text-sm flex items-center justify-center border-r-0">
+                                &gt;
+                            </span>
+<input class="w-full bg-white brutal-border px-3 py-2 font-mono text-sm focus:ring-0 focus:border-amber-primary outline-none placeholder:text-gray-400" placeholder="Search keywords..." type="text"/>
+</div>
+</div>
+<!-- Categories -->
+<div class="brutal-border bg-white shadow-hard">
+<div class="bg-amber-ink text-white p-3 font-mono font-bold text-sm uppercase flex justify-between items-center">
+<span>Frequencies</span>
+<span class="material-symbols-outlined text-sm">tune</span>
+</div>
+<div class="p-4 space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 brutal-border flex items-center justify-center bg-amber-primary group-hover:bg-amber-secondary transition-colors">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="font-mono text-sm font-bold group-hover:text-amber-secondary transition-colors">ALL_SYSTEMS</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 brutal-border flex items-center justify-center bg-white group-hover:bg-amber-surface transition-colors"></div>
+<span class="font-mono text-sm group-hover:text-amber-secondary transition-colors">ENGINEERING</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 brutal-border flex items-center justify-center bg-white group-hover:bg-amber-surface transition-colors"></div>
+<span class="font-mono text-sm group-hover:text-amber-secondary transition-colors">PATCH_NOTES</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 brutal-border flex items-center justify-center bg-white group-hover:bg-amber-surface transition-colors"></div>
+<span class="font-mono text-sm group-hover:text-amber-secondary transition-colors">CASE_STUDIES</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 brutal-border flex items-center justify-center bg-white group-hover:bg-amber-surface transition-colors"></div>
+<span class="font-mono text-sm group-hover:text-amber-secondary transition-colors">AD_TECH_NEWS</span>
+</label>
+</div>
+</div>
+<!-- Newsletter Component -->
+<div class="bg-amber-primary brutal-border p-4 shadow-hard">
+<h3 class="font-mono font-bold text-lg mb-2 uppercase leading-tight">Subscribe to Intelligence</h3>
+<p class="font-sans text-sm mb-4 leading-snug">Get critical infrastructure updates directly to your inbox.</p>
+<input class="w-full bg-white brutal-border px-3 py-2 font-mono text-sm mb-3" placeholder="EMAIL_ADDRESS" type="email"/>
+<button class="w-full bg-amber-ink text-white font-mono font-bold py-2 hover:bg-amber-secondary transition-colors uppercase text-sm border-2 border-transparent hover:border-black">
+                            Initialize
+                        </button>
+</div>
+</aside>
+<!-- Blog Feed -->
+<div class="lg:col-span-9 space-y-8">
+<!-- Featured Article (Large) -->
+<article class="group relative bg-white brutal-border shadow-hard hover:shadow-hard-hover transition-all duration-100 ease-linear cursor-pointer">
+<div class="absolute -top-3 -right-3 z-20">
+<span class="bg-amber-secondary text-white font-mono text-xs font-bold px-3 py-1 brutal-border shadow-hard-sm uppercase">
+                                Priority_High
+                            </span>
+</div>
+<div class="grid md:grid-cols-2 h-full">
+<div class="h-64 md:h-full w-full border-b-2 md:border-b-0 md:border-r-2 border-amber-ink relative overflow-hidden bg-amber-code">
+<img alt="Abstract technical representation of network security and data streams" class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-300 mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLw31Vyf03w7DO73Nzo6djJzwT8LRnN5VXRTZxcZto2z-moC68U-eNigjQcrba0UbsVC7OS9azdDotUrGxEwaZ74IeicOPt4dyA5E7MZDa-SgvwI7_u3T-I6x4BEQahLfyHLr0QFgjG49pu1UdJWS9PIL3cLm4U6iHozruOWbEaEdAG05DXyCZ5FZIdeZpEFbvgOIErMCFuvr_jao_x5j4hUcrx2fB5zXBAjgYVNUlX_RxdSsGJUS2aRwyBADR4BssThxLN4E_nOP1"/>
+<div class="absolute inset-0 bg-amber-primary/10 group-hover:bg-transparent transition-all"></div>
+</div>
+<div class="p-6 md:p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-4 flex-wrap">
+<span class="font-mono text-xs border border-amber-ink px-2 py-0.5 bg-amber-surface">2023.10.24</span>
+<span class="font-mono text-xs bg-amber-primary border border-amber-ink px-2 py-0.5 font-bold">ENGINEERING</span>
+</div>
+<h2 class="font-mono font-bold text-2xl md:text-3xl leading-tight mb-4 uppercase group-hover:text-amber-secondary transition-colors">
+                                        Bypassing Manifest V3: A Technical Deep Dive
+                                    </h2>
+<p class="font-sans text-gray-800 leading-relaxed mb-6 border-l-2 border-gray-300 pl-4">
+                                        Google's new extension specification threatens traditional ad-blocking. Here is how our proxy tunnel architecture adapts to the new constraints without losing a single packet.
+                                    </p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-dashed border-gray-300">
+<span class="font-mono text-xs text-gray-500">READ_TIME: 8_MIN</span>
+<span class="font-mono font-bold text-sm group-hover:text-amber-secondary group-hover:translate-x-1 transition-all flex items-center gap-1">
+                                        READ_FULL_LOG <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Standard Grid Articles -->
+<div class="grid md:grid-cols-2 gap-8">
+<!-- Article 2 -->
+<article class="group bg-white brutal-border shadow-hard hover:shadow-hard-hover hover:-translate-y-1 transition-all duration-100 flex flex-col h-full cursor-pointer">
+<div class="p-6 flex-grow">
+<div class="flex justify-between items-start mb-4">
+<span class="font-mono text-xs border border-amber-ink px-2 py-0.5 bg-amber-surface">2023.10.15</span>
+<div class="h-2 w-12 bg-hazard-stripe-sm border border-amber-ink"></div>
+</div>
+<div class="mb-3">
+<span class="inline-block font-mono text-[10px] font-bold border border-amber-ink px-1.5 py-0.5 mb-2 hover:bg-amber-primary transition-colors">DATA_ANALYSIS</span>
+</div>
+<h3 class="font-mono font-bold text-xl leading-tight mb-3 uppercase group-hover:underline decoration-amber-primary decoration-4 underline-offset-4">
+                                    Q3 Revenue Recovery Report: The Industrial Sector
+                                </h3>
+<p class="font-sans text-sm text-gray-700 leading-relaxed line-clamp-3">
+                                    An aggregated look at how heavy machinery marketplaces recovered over $4M in lost impressions using server-side obfuscation.
+                                </p>
+</div>
+<div class="px-6 py-4 border-t-2 border-amber-ink bg-amber-surface flex justify-between items-center mt-auto group-hover:bg-amber-primary transition-colors duration-0">
+<span class="font-mono text-xs font-bold">ACCESS_FILE &gt;&gt;</span>
+<span class="material-symbols-outlined text-lg">description</span>
+</div>
+</article>
+<!-- Article 3 -->
+<article class="group bg-white brutal-border shadow-hard hover:shadow-hard-hover hover:-translate-y-1 transition-all duration-100 flex flex-col h-full cursor-pointer">
+<div class="p-6 flex-grow">
+<div class="flex justify-between items-start mb-4">
+<span class="font-mono text-xs border border-amber-ink px-2 py-0.5 bg-amber-surface">2023.10.02</span>
+</div>
+<div class="mb-3">
+<span class="inline-block font-mono text-[10px] font-bold border border-amber-ink px-1.5 py-0.5 mb-2 bg-amber-code">PATCH_NOTES</span>
+<span class="inline-block font-mono text-[10px] font-bold border border-amber-ink px-1.5 py-0.5 mb-2 text-amber-secondary border-amber-secondary">v2.4.0</span>
+</div>
+<h3 class="font-mono font-bold text-xl leading-tight mb-3 uppercase group-hover:underline decoration-amber-primary decoration-4 underline-offset-4">
+                                    Socket Stability Improvements &amp; Hotfix 24B
+                                </h3>
+<p class="font-sans text-sm text-gray-700 leading-relaxed line-clamp-3">
+                                    Correcting a race condition in the WebSocket handshake sequence for high-latency mobile connections.
+                                </p>
+</div>
+<div class="px-6 py-4 border-t-2 border-amber-ink bg-amber-surface flex justify-between items-center mt-auto group-hover:bg-amber-primary transition-colors duration-0">
+<span class="font-mono text-xs font-bold">VIEW_CHANGELOG &gt;&gt;</span>
+<span class="material-symbols-outlined text-lg">build</span>
+</div>
+</article>
+<!-- Article 4 -->
+<article class="group bg-white brutal-border shadow-hard hover:shadow-hard-hover hover:-translate-y-1 transition-all duration-100 flex flex-col h-full cursor-pointer">
+<div class="h-40 border-b-2 border-amber-ink relative overflow-hidden">
+<img alt="Close up of electronic circuit board representing hardware level integration" class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="Close up of electronic circuit board representing hardware level integration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjBIoib7cKPIJuMDY8E-sG9XLmHBfvyJumNd2HAnqyP7Rg1PNCKpAuKKUezS95J4YZOBh3tnxAvcRDktNjzs8cuBGsIt6-DPYPJgDfDTBIq13l9T1GRekJNH52NgxpaBZCOoVnrOvJsEjgcc2_qDWA05v2VV5xhT4Akzh8zYPBFDm19iDmnv_gb1G9xX_359AdKiv7cFkbl01oVGHOqKGCQ_JbP_A32oalnVp6Ya1dcKYfzh0UKADiCknWV92f2cFDiwJ2rnVOIo75"/>
+<div class="absolute top-2 right-2 bg-white brutal-border px-2 py-1 font-mono text-xs font-bold">CASE_STUDY</div>
+</div>
+<div class="p-6 flex-grow">
+<div class="flex justify-between items-start mb-4">
+<span class="font-mono text-xs border border-amber-ink px-2 py-0.5 bg-amber-surface">2023.09.28</span>
+</div>
+<h3 class="font-mono font-bold text-xl leading-tight mb-3 uppercase group-hover:underline decoration-amber-primary decoration-4 underline-offset-4">
+                                    Scaling to 1B Requests: Infrastructure Blueprint
+                                </h3>
+<p class="font-sans text-sm text-gray-700 leading-relaxed line-clamp-3">
+                                    How we horizontally scaled our Node.js clusters to handle the influx of Black Friday traffic without degrading latency.
+                                </p>
+</div>
+<div class="px-6 py-4 border-t-2 border-amber-ink bg-amber-surface flex justify-between items-center mt-auto group-hover:bg-amber-primary transition-colors duration-0">
+<span class="font-mono text-xs font-bold">READ_MORE &gt;&gt;</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</div>
+</article>
+<!-- Article 5 -->
+<article class="group bg-white brutal-border shadow-hard hover:shadow-hard-hover hover:-translate-y-1 transition-all duration-100 flex flex-col h-full cursor-pointer">
+<div class="p-6 flex-grow relative overflow-hidden">
+<!-- Hazard Stripe Decoration -->
+<div class="absolute top-0 right-0 w-16 h-16 bg-hazard-stripe opacity-10"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-mono text-xs border border-amber-ink px-2 py-0.5 bg-amber-surface">2023.09.15</span>
+</div>
+<div class="mb-3">
+<span class="inline-block font-mono text-[10px] font-bold border border-amber-ink px-1.5 py-0.5 mb-2 hover:bg-amber-primary transition-colors">AD_TECH_NEWS</span>
+</div>
+<h3 class="font-mono font-bold text-xl leading-tight mb-3 uppercase group-hover:underline decoration-amber-primary decoration-4 underline-offset-4">
+                                    The End of Third-Party Cookies: A Survival Guide
+                                </h3>
+<p class="font-sans text-sm text-gray-700 leading-relaxed line-clamp-3">
+                                    Strategies for first-party data collection and server-side tracking in a cookieless world.
+                                </p>
+</div>
+<div class="px-6 py-4 border-t-2 border-amber-ink bg-amber-surface flex justify-between items-center mt-auto group-hover:bg-amber-primary transition-colors duration-0">
+<span class="font-mono text-xs font-bold">READ_MORE &gt;&gt;</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="flex justify-between items-center pt-8 border-t-2 border-amber-ink border-dashed">
+<button class="bg-white brutal-border px-6 py-3 font-mono font-bold text-sm shadow-hard hover:bg-amber-code hover:translate-y-0.5 hover:shadow-hard-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">arrow_back</span> Prev_Page
+                        </button>
+<div class="hidden md:flex gap-2">
+<button class="w-10 h-10 bg-amber-primary brutal-border font-mono font-bold text-sm shadow-hard-sm">1</button>
+<button class="w-10 h-10 bg-white brutal-border font-mono font-bold text-sm hover:bg-amber-surface hover:shadow-hard-sm transition-all">2</button>
+<button class="w-10 h-10 bg-white brutal-border font-mono font-bold text-sm hover:bg-amber-surface hover:shadow-hard-sm transition-all">3</button>
+<span class="w-10 h-10 flex items-center justify-center font-mono font-bold">...</span>
+<button class="w-10 h-10 bg-white brutal-border font-mono font-bold text-sm hover:bg-amber-surface hover:shadow-hard-sm transition-all">8</button>
+</div>
+<button class="bg-amber-ink text-white brutal-border border-amber-ink px-6 py-3 font-mono font-bold text-sm shadow-hard hover:bg-amber-secondary hover:translate-y-0.5 hover:shadow-hard-sm transition-all uppercase flex items-center gap-2">
+                            Next_Page <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-amber-ink text-amber-bg py-12 border-t-8 border-amber-primary mt-auto">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-1">
+<div class="w-10 h-10 bg-amber-primary brutal-border border-white text-amber-ink flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-2xl font-bold">construction</span>
+</div>
+<h4 class="font-mono font-bold text-lg mb-4">AMBER_SDK</h4>
+<p class="font-mono text-xs text-gray-400 leading-relaxed">
+                        HEAVY INDUSTRIAL AD-TECH INFRASTRUCTURE.<br/>
+                        EST. 2023. ALL SYSTEMS NOMINAL.
+                    </p>
+</div>
+<div>
+<h5 class="font-mono font-bold text-amber-primary mb-4 uppercase">Resources</h5>
+<ul class="space-y-2 font-mono text-sm">
+<li><a class="hover:text-amber-primary hover:underline" href="#">Documentation</a></li>
+<li><a class="hover:text-amber-primary hover:underline" href="#">API Reference</a></li>
+<li><a class="hover:text-amber-primary hover:underline" href="#">System Status</a></li>
+<li><a class="hover:text-amber-primary hover:underline" href="#">Change Log</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-mono font-bold text-amber-primary mb-4 uppercase">Company</h5>
+<ul class="space-y-2 font-mono text-sm">
+<li><a class="hover:text-amber-primary hover:underline" href="#">About</a></li>
+<li><a class="hover:text-amber-primary hover:underline" href="#">Careers</a></li>
+<li><a class="hover:text-amber-primary hover:underline" href="#">Contact</a></li>
+<li><a class="hover:text-amber-primary hover:underline" href="#">Legal</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-mono font-bold text-amber-primary mb-4 uppercase">Connect</h5>
+<div class="flex gap-4">
+<a class="w-10 h-10 border border-white flex items-center justify-center hover:bg-amber-primary hover:text-amber-ink hover:border-amber-primary transition-colors" href="#">
+<span class="font-mono font-bold">GH</span>
+</a>
+<a class="w-10 h-10 border border-white flex items-center justify-center hover:bg-amber-primary hover:text-amber-ink hover:border-amber-primary transition-colors" href="#">
+<span class="font-mono font-bold">TW</span>
+</a>
+<a class="w-10 h-10 border border-white flex items-center justify-center hover:bg-amber-primary hover:text-amber-ink hover:border-amber-primary transition-colors" href="#">
+<span class="font-mono font-bold">LI</span>
+</a>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-mono text-xs text-gray-500">© 2023 AMBER INDUSTRIAL SDK. ALL RIGHTS RESERVED.</p>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="font-mono text-xs text-green-500">SYSTEMS OPERATIONAL</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
